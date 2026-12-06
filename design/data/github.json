@@ -1,22 +1,13 @@
 {
-  "updated": "2026-12-05",
-  "total": 3186,
+  "updated": "2026-12-06",
+  "total": 3189,
   "since": "2020",
-  "current": 31,
-  "longest": 31,
+  "current": 32,
+  "longest": 32,
   "commitsThisYear": 540,
   "pullRequests": 70,
   "stars": 6,
   "weeks": [
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     [
       0,
       1,
@@ -483,11 +474,14 @@
       28,
       16,
       11,
-      5
+      6
+    ],
+    [
+      2
     ]
   ],
   "repoCommits": {
-    "Kaysuto/playjelly": 981,
+    "Kaysuto/playjelly": 982,
     "Kaysuto/mirum-orbis": 470,
     "theclovergames/clovergames": 251,
     "theclovergames/clover-launcher": 62,
@@ -505,7 +499,7 @@
     "Kaysuto/portfolio": 202
   },
   "commits": {
-    "Jelly": 981,
+    "Jelly": 982,
     "Mirum Orbis": 470,
     "Clover Games": 421,
     "Guides & outils": 289,
