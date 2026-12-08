@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-08",
-  "total": 3266,
+  "total": 3311,
   "since": "2020",
   "current": 34,
   "longest": 34,
-  "commitsThisYear": 567,
-  "pullRequests": 84,
+  "commitsThisYear": 592,
+  "pullRequests": 97,
   "stars": 6,
   "weeks": [
     [
@@ -479,32 +479,32 @@
     [
       17,
       54,
-      8
+      53
     ]
   ],
   "repoCommits": {
     "Kaysuto/playjelly": 989,
     "Kaysuto/mirum-orbis": 470,
     "theclovergames/clovergames": 252,
-    "theclovergames/clover-launcher": 75,
+    "theclovergames/clover-launcher": 88,
     "theclovergames/clover-bot": 38,
     "theclovergames/wiki": 59,
     "theclovergames/guide": 11,
     "Kaysuto/Kaysuto": 107,
-    "Kaysuto/no-hello": 42,
+    "Kaysuto/no-hello": 46,
     "Kaysuto/pelican-installation-fr": 83,
     "Kaysuto/pterodactyl-installation-fr": 21,
     "Kaysuto/rdp-windows11": 27,
     "Kaysuto/rename-mkv-track": 5,
     "Kaysuto/snake-profile": 1,
     "Kaysuto/spotify-discord-status": 5,
-    "Kaysuto/portfolio": 213
+    "Kaysuto/portfolio": 221
   },
   "commits": {
     "Jelly": 989,
     "Mirum Orbis": 470,
-    "Clover Games": 435,
-    "Guides & outils": 291,
-    "Portfolio": 213
+    "Clover Games": 448,
+    "Guides & outils": 295,
+    "Portfolio": 221
   }
 }
