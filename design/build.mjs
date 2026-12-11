@@ -272,14 +272,27 @@ ${line.svg}
   return card(w, h, body, { defs, style });
 }
 
+const PROJECT_STAT = { x: X - 5, y: 488, size: 168, font: F.semi, tracking: -0.05, fill: 'url(#stat)' };
+const JELLY_STAT = `${GH.commits.Jelly}+`;
+const JELLY_STAT_RIGHT = 460; // Keep a 10 px gap before the screen (x = 470).
+const jellyStatWidth = measure(JELLY_STAT, PROJECT_STAT);
+const jellyStatSpace = JELLY_STAT_RIGHT - PROJECT_STAT.x;
+// Glyph advances and tracking scale with the font size. Round down only when it needs to shrink.
+const JELLY_STAT_STYLE = {
+  ...PROJECT_STAT,
+  size: jellyStatWidth > jellyStatSpace
+    ? Math.floor(PROJECT_STAT.size * jellyStatSpace / jellyStatWidth)
+    : PROJECT_STAT.size,
+};
+
 // Shared copy of the big project cards: app icon and eyebrow, two-tone title, link, then the key figure.
-function projectCopy({ icon, eyebrow, title, link, linkColor, stat, caption }) {
+function projectCopy({ icon, eyebrow, title, link, linkColor, stat, caption, statStyle = PROJECT_STAT }) {
   return [
     appIcon(icon, X, 64),
     mono(eyebrow, { x: X + 60, y: 92 }),
     ...title.map((line, i) => text(line, { x: X, y: 178 + i * 56, size: 50, font: F.semi, tracking: -0.03, fill: i === title.length - 1 ? C.accent : C.text })),
     text(link, { x: X, y: 178 + title.length * 56 + 2, size: 22, font: F.medium, fill: linkColor }),
-    text(stat, { x: X - 5, y: 488, size: 168, font: F.semi, tracking: -0.05, fill: 'url(#stat)' }),
+    text(stat, statStyle),
     text(caption, { x: X, y: 536, size: 22, font: F.medium, fill: C.secondary }),
   ].join('\n');
 }
@@ -355,7 +368,7 @@ ${text('42:17', { x: sx + 24, y: sy + sh - 44, size: 14, font: F.mono, fill: '#f
 <rect x="${sx + 0.5}" y="${sy + 0.5}" width="${sw - 1}" height="${sh - 1}" rx="11.5" fill="none" stroke="#fff" stroke-opacity=".14"/>`;
   const body = `<rect width="800" height="600" fill="url(#glow)"/>
 ${screen}
-${projectCopy({ icon: 'jelly', eyebrow: 'JELLY · BETA', title: ['Streaming', 'sans pub.'], link: 'beta.playjelly.fr ›', linkColor: a, stat: `${GH.commits.Jelly}+`, caption: 'commits sur Jelly' })}`;
+${projectCopy({ icon: 'jelly', eyebrow: 'JELLY · BETA', title: ['Streaming', 'sans pub.'], link: 'beta.playjelly.fr ›', linkColor: a, stat: JELLY_STAT, caption: 'commits sur Jelly', statStyle: JELLY_STAT_STYLE })}`;
   // Slow zoom on the film still; playback keeps going: the fill (150 wide) grows 1.8× in a minute and the knob follows.
   const style = motion(`.kb{transform-origin:${sx + sw / 2}px ${sy + sh / 2}px;animation:kb 24s ease-in-out infinite alternate}
 .p{transform-origin:${sx + 24}px 0;animation:play 60s linear infinite}
@@ -577,7 +590,7 @@ for (const [name, make] of Object.entries(CARDS)) writeFileSync(new URL(`${name}
 let over = 0;
 const fits = (label, right, limit) => { if (right > limit) { over++; console.log(`OVER ${label}: ${Math.round(right)} / ${limit}`); } };
 for (const line of ['Serveur', 'Minecraft.', 'Streaming', 'sans pub.']) fits(line, X + measure(line, { size: 50, font: F.semi, tracking: -0.03 }), 420);
-fits('jelly stat', X - 5 + measure(`${GH.commits.Jelly}+`, { size: 168, font: F.semi, tracking: -0.05 }), 460);
+fits('jelly stat', JELLY_STAT_STYLE.x + measure(JELLY_STAT, JELLY_STAT_STYLE), JELLY_STAT_RIGHT);
 fits('clover caption', X + measure('modes, Java & Bedrock', { size: 22 }), 420);
 fits('Mes commits.', X + measure('Mes commits.', { size: 40, font: F.semi, tracking: -0.025 }), 400 - X);
 for (const [label] of COMMITS) fits(label, X + 48 + measure(label, { size: 19, font: F.semi }), 400 - X - 44);
