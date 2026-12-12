@@ -1,10 +1,10 @@
 {
   "updated": "2026-12-12",
-  "total": 3407,
+  "total": 3411,
   "since": "2020",
   "current": 38,
   "longest": 38,
-  "commitsThisYear": 603,
+  "commitsThisYear": 605,
   "weeks": [
     [
       0,
@@ -481,20 +481,20 @@
       6,
       25,
       56,
-      11
+      15
     ]
   ],
   "repoCommits": {
     "Kaysuto/playjelly": 1008,
     "Kaysuto/mirum-orbis": 470,
-    "theclovergames/clovergames": 255,
+    "theclovergames/clovergames": 256,
     "theclovergames/clover-launcher": 114,
     "theclovergames/clover-bot": 38,
     "theclovergames/wiki": 59,
     "theclovergames/guide": 11,
     "theclovergames/.github": 1,
     "Kaysuto/madow": 36,
-    "Kaysuto/Kaysuto": 109,
+    "Kaysuto/Kaysuto": 111,
     "Kaysuto/no-hello": 48,
     "Kaysuto/pelican-installation-fr": 83,
     "Kaysuto/pterodactyl-installation-fr": 21,
@@ -509,9 +509,9 @@
   "commits": {
     "Jelly": 1008,
     "Mirum Orbis": 470,
-    "Clover Games": 478,
+    "Clover Games": 479,
     "Madow": 36,
-    "Guides & outils": 313,
+    "Guides & outils": 315,
     "Portfolio": 221
   }
 }
