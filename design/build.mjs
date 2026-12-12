@@ -100,9 +100,10 @@ function rng(seed) {
 }
 
 
-const imageLocale = (nom, x, y, w, h) => {
+const imageLocale = (nom, x, y, w, h, cadrage) => {
   const contenu = readFileSync(new URL(`./logos/${nom}`, import.meta.url)).toString('base64');
-  return `<image x="${x}" y="${y}" width="${w}" height="${h}" href="data:image/${nom.split('.').pop()};base64,${contenu}"/>`;
+  const ratio = cadrage ? ` preserveAspectRatio="${cadrage}"` : '';
+  return `<image x="${x}" y="${y}" width="${w}" height="${h}"${ratio} href="data:image/${nom.split('.').pop()};base64,${contenu}"/>`;
 };
 const titre = (str, opts) => text(str, { font: F.semi, size: 37, tracking: -0.035, ...opts });
 const serie = (n, dessiner) => Array.from({ length: n }, (_, i) => dessiner(i)).join('');
@@ -186,47 +187,8 @@ ${serie(54, i => {
   return { defs, dessin };
 }
 
-// Chaque bloc est centré sur sa face supérieure. Les trois teintes suivent la même lumière.
-function bloc(x, y, largeur, h, [haut, gauche, droite]) {
-  const d = largeur / 2;
-  return `<g transform="translate(${x} ${y})">
-<path d="M0 -${d}L${largeur} 0L0 ${d}L-${largeur} 0Z" fill="${haut}"/>
-<path d="M-${largeur} 0L0 ${d}v${h}L-${largeur} ${h}Z" fill="${gauche}"/>
-<path d="M${largeur} 0L0 ${d}v${h}L${largeur} ${h}Z" fill="${droite}"/></g>`;
-}
-
-function ile() {
-  const defs = [
-    linear('ciel', ['#103337', '#44897d', '#ccdf91'], [0, 0, 0, 1]),
-    radial('lueur', 335, 100, 177, [[0, '#fff3aa', .9], [1, '#fff3aa', 0]]),
-  ].join('');
-  const terre = ['#b58957', '#885634', '#51352d'];
-  const herbe = ['#b8e563', '#71a844', '#3c7c40'];
-  const feuilles = ['#81c34a', '#478d41', '#205347'];
-  const dessin = `<rect width="500" height="225" fill="url(#ciel)"/>
-<rect width="500" height="225" fill="url(#lueur)"/>
-${ciel(500, 140, 50)}
-<path d="M324 52h43v43h-43z" fill="#ffffbf"/>
-<path d="M0 94h55v-9h62V68h30v10h28v12h17v11H0ZM309 93h70V81h42V70h33v13h46v15H309ZM20 129h59v-11h55v14H20Z" fill="#ffffd9" opacity=".56"/>
-<path d="M0 121h50v14h31v17h53v15h67v9h109v-18h54v-16h38v-14h28v-17h39V93h31v132H0Z" fill="#578c70"/>
-<path d="M0 126h34v34h25v-12h25v25h48v16h56v17h132v-24h42v-15h43v-12h43v-17h52v87H0Z" fill="#28584b"/>
-<path d="M0 160h29v21h48v20h38v10h299v-25h35v-17h51v56H0Z" fill="#133530"/>
-${bloc(83, 169, 26, 20, terre)}${bloc(83, 162, 26, 7, herbe)}
-${bloc(397, 131, 19, 13, terre)}${bloc(397, 126, 19, 5, herbe)}
-${bloc(252, 168, 48, 25, terre)}
-${bloc(250, 133, 86, 35, terre)}
-${bloc(250, 121, 86, 13, herbe)}
-${bloc(209, 146, 21, 21, terre)}${bloc(209, 140, 21, 6, herbe)}
-${bloc(298, 121, 19, 11, terre)}${bloc(298, 115, 19, 6, herbe)}
-${bloc(247, 86, 13, 36, terre)}
-${bloc(247, 69, 47, 23, feuilles)}
-${bloc(217, 72, 22, 21, feuilles)}
-${bloc(266, 76, 24, 21, ['#9fd450', '#5c9d38', '#376b37'])}
-${bloc(244, 48, 30, 25, ['#bde958', '#6bac36', '#387f38'])}
-<path d="M189 125v-11m84 22v-13m34 0v-14" stroke="#438037" stroke-width="4"/>
-<path d="M186 112h7m76 11h8m26 -14h8" stroke="#ff876e" stroke-width="7"/>
-${etoile(147, 53, 8, '#fff9bd')}${etoile(364, 164, 6, '#fff9bd')}`;
-  return { defs, dessin };
+function spawn() {
+  return { dessin: imageLocale('spawn-clover.webp', M, M, 500 - 2 * M, 225 - M, 'xMidYMid slice') };
 }
 
 // Les images d’une demi-ligne gardent leur lien individuel sur petit écran.
@@ -395,7 +357,7 @@ const cartes = {
   skills: outils(false),
   'skills-mobile': outils(true),
   jelly: projet('jelly', 'Jelly', ['Tes films et séries sur Jellyfin,', 'à regarder seul ou à plusieurs.'], 'playjelly.fr', lac),
-  clover: projet('clover', 'Clover Games', ['Un serveur de mini-jeux', 'Minecraft sur Java et Bedrock.'], 'clovergames.fr', ile),
+  clover: projet('clover', 'Clover Games', ['Un serveur de mini-jeux', 'Minecraft sur Java et Bedrock.'], 'clovergames.fr', spawn),
 };
 for (const [nom, svg] of Object.entries(cartes)) {
   writeFileSync(new URL(`../assets/${nom}.svg`, import.meta.url), svg);
