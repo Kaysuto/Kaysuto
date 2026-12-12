@@ -73,12 +73,12 @@ function svg(w, h, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>\n`;
 }
 
-function card(w, h, body, defs = '') {
+function card(w, h, body, defs = '', palette = C) {
   const cw = w - 2 * M, ch = h - 2 * M, r = RADIUS;
   return svg(w, h, `
 <defs>
 <clipPath id="clip"><rect x="${M}" y="${M}" width="${cw}" height="${ch}" rx="${r}"/></clipPath>
-${linear('fill', C.card, [0, 0, 0, 1])}
+${linear('fill', palette.card, [0, 0, 0, 1])}
 ${defs}
 </defs>
 <g clip-path="url(#clip)">
@@ -86,7 +86,7 @@ ${defs}
 ${body}
 <rect x="${M + r}" y="${M}" width="${cw - 2 * r}" height="1" fill="#fff" fill-opacity=".07"/>
 </g>
-<rect x="${M + 0.5}" y="${M + 0.5}" width="${cw - 1}" height="${ch - 1}" rx="${r - 0.5}" fill="none" stroke="${C.text}" stroke-opacity=".1"/>
+<rect x="${M + 0.5}" y="${M + 0.5}" width="${cw - 1}" height="${ch - 1}" rx="${r - 0.5}" fill="none" stroke="${palette.text}" stroke-opacity=".1"/>
 `);
 }
 
@@ -107,8 +107,6 @@ const imageLocale = (nom, x, y, w, h, cadrage) => {
 };
 const titre = (str, opts) => text(str, { font: F.semi, size: 37, tracking: -0.035, ...opts });
 const serie = (n, dessiner) => Array.from({ length: n }, (_, i) => dessiner(i)).join('');
-const etoile = (x, y, taille, couleur) =>
-  `<path transform="translate(${x} ${y}) scale(${taille})" d="M0 -1Q.06 -.06 .83 0Q.06 .06 0 1Q-.06 .06 -.83 0Q-.06 -.06 0 -1" fill="${couleur}"/>`;
 
 function ciel(largeur, hauteur, nombre) {
   const hasard = rng(33);
@@ -120,40 +118,20 @@ function sapin(x, y, taille, couleur) {
 }
 
 function hero() {
-  const defs = [
-    linear('ciel', ['#17131e', '#614052', '#e1946e', '#ffcf91'], [0, 0, 0, 1]),
-    linear('voile', ['#171317', '#171317fa', '#1d1619ed', '#24151b33', '#24151b00']),
-    linear('soleil', ['#ffe6b6', '#f7a16e'], [0, 0, 0, 1]),
-    radial('halo', 767, 189, 329, [[0, '#ffb369', .64], [1, '#ff9550', 0]]),
-  ].join('');
-  const hasard = rng(42);
-  return card(1000, 384, `<rect width="1000" height="384" fill="url(#ciel)"/>
-<rect width="1000" height="384" fill="url(#halo)"/>
-${ciel(1000, 290, 190)}
-<circle cx="772" cy="199" r="151" fill="url(#soleil)"/>
-<g fill="none" stroke="#ffe0ab" stroke-opacity=".46">
-  <circle cx="772" cy="199" r="163"/>
-  <circle cx="772" cy="199" r="197" stroke-dasharray="2 7"/>
-  <ellipse cx="772" cy="199" rx="286" ry="94" transform="rotate(-23 772 199)"/>
-</g>
-<path d="M260 300L381 223L404 238L467 203L533 249L588 229L682 266L814 274L951 201L965 209L1000 185V384H260Z" fill="#955963"/>
-<path d="M300 266L427 227L483 273L501 269L585 289L660 263L736 305L848 268L902 286L1000 235V384H300Z" fill="#543646"/>
-<path d="M285 303L404 273L635 352L841 349L1000 278V384H285Z" fill="#281e2a"/>
-${serie(86, i => {
-    const x = 420 + i * 7;
-    return sapin(x, Math.round(390 - Math.abs(720 - x) * .32), Math.round(24 + hasard() * 55), '#281e2a');
-  })}
-<rect width="830" height="384" fill="url(#voile)"/>
-${etoile(557, 105, 10, '#ffe6b6')}${etoile(941, 84, 7, '#fff3cf')}${etoile(513, 219, 5, '#fff3cf')}
-${imageLocale('kimiya.webp', 587, 18, 372, 461)}
-${etoile(71, 72, 15, C.accent)}
-${mono('@KAYSUTO', { x: 98, y: 80, size: 21, tracking: .14 })}
-${titre('Kimiya', { x: 53, y: 193, font: F.bold, size: 113, tracking: -.06 })}
-<circle cx="409" cy="182" r="12" fill="${C.accent}"/>
-${text('Je crée des applis, des outils', { x: 61, y: 251, size: 29, tracking: -.02 })}
-${text('et des serveurs de jeu.', { x: 61, y: 287, size: 29, tracking: -.02 })}
-${text('kaysuto.fr', { x: 62, y: 342, size: 23, fill: C.accent, font: F.semi })}
-${lucide('arrow-up-right', 182, 321, 25, C.accent)}`, defs);
+  const graphite = { card: ['#1d1d1d', '#141414'], text: '#fafafa', secondary: '#cecece', accent: '#dedede' };
+  const fond = '#232323';
+  const defs = `<linearGradient id="transition"><stop offset=".06" stop-color="${fond}" stop-opacity="0"/><stop offset=".46" stop-color="${fond}"/></linearGradient>
+<linearGradient id="voile"><stop offset=".41" stop-color="${fond}" stop-opacity="0"/><stop offset=".465" stop-color="${fond}"/><stop offset=".483" stop-color="${fond}" stop-opacity="0"/></linearGradient>`;
+  return card(1000, 384, `<rect width="1000" height="384" fill="url(#transition)"/>
+${imageLocale('kimiya-graphite.png', 465, 18, 530, 530)}
+<rect width="1000" height="384" fill="url(#voile)"/>
+${mono('@KAYSUTO', { x: 63, y: 72, size: 20, tracking: .13, fill: graphite.accent })}
+${titre('Kimiya', { x: 55, y: 187, font: F.bold, size: 110, tracking: -.054, fill: graphite.text })}
+<circle cx="405.82" cy="176" r="10.5" fill="${graphite.accent}"/>
+${text('Je crée des applis, des outils', { x: 61, y: 250, size: 28.5, tracking: -.02, fill: graphite.secondary })}
+${text('et des serveurs de jeu.', { x: 61, y: 286, size: 28.5, tracking: -.02, fill: graphite.secondary })}
+${text('kaysuto.fr', { x: 61, y: 341, size: 23, tracking: -.012, fill: graphite.accent, font: F.semi })}
+${lucide('arrow-up-right', 183, 320, 25, graphite.accent)}`, defs, graphite);
 }
 
 function lac() {
