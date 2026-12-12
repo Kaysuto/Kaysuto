@@ -1,12 +1,10 @@
 {
   "updated": "2026-12-12",
-  "total": 3396,
+  "total": 3406,
   "since": "2020",
-  "current": 37,
-  "longest": 37,
-  "commitsThisYear": 610,
-  "pullRequests": 123,
-  "stars": 6,
+  "current": 38,
+  "longest": 38,
+  "commitsThisYear": 602,
   "weeks": [
     [
       0,
@@ -183,8 +181,8 @@
       0,
       0,
       2,
-      2,
-      2,
+      1,
+      3,
       1,
       2
     ],
@@ -407,8 +405,8 @@
     [
       6,
       11,
-      5,
-      2,
+      4,
+      3,
       1,
       15,
       47
@@ -450,8 +448,8 @@
       40
     ],
     [
-      34,
-      5,
+      33,
+      6,
       10,
       34,
       23,
@@ -461,8 +459,8 @@
     [
       13,
       3,
-      16,
-      16,
+      12,
+      20,
       2,
       9,
       2
@@ -478,22 +476,24 @@
     ],
     [
       17,
-      54,
-      62,
+      53,
+      63,
       6,
       25,
       56,
-      0
+      10
     ]
   ],
   "repoCommits": {
-    "Kaysuto/playjelly": 1003,
+    "Kaysuto/playjelly": 1008,
     "Kaysuto/mirum-orbis": 470,
     "theclovergames/clovergames": 255,
     "theclovergames/clover-launcher": 114,
     "theclovergames/clover-bot": 38,
     "theclovergames/wiki": 59,
     "theclovergames/guide": 11,
+    "theclovergames/.github": 1,
+    "Kaysuto/madow": 36,
     "Kaysuto/Kaysuto": 108,
     "Kaysuto/no-hello": 48,
     "Kaysuto/pelican-installation-fr": 83,
@@ -502,13 +502,16 @@
     "Kaysuto/rename-mkv-track": 5,
     "Kaysuto/snake-profile": 1,
     "Kaysuto/spotify-discord-status": 5,
+    "Kaysuto/readme-roast": 3,
+    "Kaysuto/repo-weather": 11,
     "Kaysuto/portfolio": 221
   },
   "commits": {
-    "Jelly": 1003,
+    "Jelly": 1008,
     "Mirum Orbis": 470,
-    "Clover Games": 477,
-    "Guides & outils": 298,
+    "Clover Games": 478,
+    "Madow": 36,
+    "Guides & outils": 312,
     "Portfolio": 221
   }
 }

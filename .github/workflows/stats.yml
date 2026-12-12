@@ -1,7 +1,7 @@
 name: Stats GitHub
 
-# Refreshes the GitHub figures (cards "Mon activité", "Mes commits", Jelly) from the GitHub API, then commits them if they changed.
-# COMMITS_TOKEN (optional secret): a personal token that can read the private repositories counted on "Mes commits".
+# Régénère les deux formats de la carte d’activité.
+# COMMITS_TOKEN donne accès aux dépôts privés déjà suivis dans le décompte par projet.
 on:
   schedule:
     - cron: '17 */6 * * *'
